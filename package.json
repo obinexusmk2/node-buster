@@ -1,13 +1,49 @@
 {
-  "name": "@@obinexusmk2/buster",
-  "version": "0.0.0",
-  "description": "**Engineering Team:** OBINexus Protocol Engineering Group  \r **Project:** Aegis Technical Specification Implementation  \r **Repository:** [@obinexus/node-buster](https://github.com/obinexus/node-buster)  \r **Installation:** `npm install @obinexus/node-buster`  \r **CLI Usage:** `npx buster [command] [options]`",
-  "main": "src/index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "name": "@obinexusmk2/buster",
+  "version": "0.1.0",
+  "description": "Cache busting utility for stateless Node.js environments — OBINexus Protocol Engineering Group",
+  "main": "dist/buster.cjs.js",
+  "module": "dist/buster.esm.js",
+  "types": "dist/types/index.d.ts",
+  "bin": {
+    "buster": "dist/cli/index.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "exports": {
+    ".": {
+      "import": "./dist/buster.esm.js",
+      "require": "./dist/buster.cjs.js",
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rollup -c rollup.config.mjs",
+    "build:watch": "rollup -c rollup.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "cache-busting",
+    "node",
+    "cli",
+    "lru",
+    "arc",
+    "obinexus"
+  ],
+  "author": "OBINexus Protocol Engineering Group",
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-typescript": "^11.1.6",
+    "@types/node": "^25.4.0",
+    "rollup": "^4.12.0",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.2"
+  },
+  "dependencies": {
+    "commander": "^12.0.0"
+  }
 }
